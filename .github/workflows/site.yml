@@ -15,6 +15,13 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Ranger les fichiers dans leurs dossiers
+        run: |
+          mkdir -p app lib public
+          for f in globals.css layout.tsx page.tsx; do if [ -f "$f" ]; then mv "$f" app/; fi; done
+          if [ -f store.ts ]; then mv store.ts lib/; fi
+          for f in manifest.webmanifest icon.svg sw.js; do if [ -f "$f" ]; then mv "$f" public/; fi; done
+          ls -R app lib public
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install
