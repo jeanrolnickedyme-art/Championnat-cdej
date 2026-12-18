@@ -239,7 +239,12 @@ export default function App() {
   const tabRef = useRef(tab); tabRef.current = tab;
   useEffect(() => {
     setE(charger());
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register((process.env.NEXT_PUBLIC_BASE_PATH || '') + '/sw.js').catch(() => {});
+    (async () => {
+      try {
+        const { Capacitor } = await import('@capacitor/core');
+        if (!Capacitor.isNativePlatform() && 'serviceWorker' in navigator) navigator.serviceWorker.register((process.env.NEXT_PUBLIC_BASE_PATH || '') + '/sw.js').catch(() => {});
+      } catch { /* ignoré */ }
+    })();
     let h: { remove: () => void } | undefined;
     (async () => {
       try {
